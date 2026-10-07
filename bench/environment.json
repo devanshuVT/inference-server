@@ -1,0 +1,14 @@
+{
+  "os": "Ubuntu 26.04.1 LTS",
+  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB, 595.91.07",
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "vllm": "0.10.2",
+  "project_bytes": 13422522368,
+  "model": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "system_python": "3.14.4",
+  "server_python": "3.11.13"
+}

@@ -1,0 +1,5 @@
+-r requirements.txt
+vllm==0.10.2
+torchvision==0.23.0+cu128
+torchaudio==2.8.0+cu128
+xformers==0.0.32.post1

@@ -1,0 +1,9 @@
+.venv*/
+.python/
+.cache/
+.tools/
+bin/
+logs/
+__pycache__/
+*.pyc
+.server.lock

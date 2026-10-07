@@ -1,0 +1,487 @@
+{
+  "status": "completed",
+  "backend": "custom",
+  "model": "Qwen/Qwen2.5-1.5B-Instruct",
+  "timestamp": "2026-10-07T03:24:45.991782+00:00",
+  "max_tokens": 64,
+  "temperature": 0,
+  "concurrency": 1,
+  "warmup_per_length": 1,
+  "method": "TTFT=first nonempty SSE text; throughput=output tokens / full HTTP latency; 20 requests per length by default",
+  "groups": [
+    {
+      "label": "short",
+      "prompt": "Write a numbered list of 100 useful facts about radio communication. Keep going until the list is complete.",
+      "summary": {
+        "requests": 20,
+        "latency_p50_s": 1.407293209573254,
+        "latency_p95_s": 1.4182430038694291,
+        "ttft_p50_s": 0.02837420953437686,
+        "ttft_p95_s": 0.029154002398718147,
+        "tokens_per_second": 45.4533100242681,
+        "mean_prompt_tokens": 52
+      },
+      "samples": [
+        {
+          "latency_s": 1.3901389231905341,
+          "ttft_s": 0.028325787978246808,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 46.03856415523737
+        },
+        {
+          "latency_s": 1.3931580069474876,
+          "ttft_s": 0.027560306945815682,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.938794939870995
+        },
+        {
+          "latency_s": 1.4032925080973655,
+          "ttft_s": 0.028435856103897095,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.60702749476907
+        },
+        {
+          "latency_s": 1.4067865060642362,
+          "ttft_s": 0.02908990695141256,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.49375454208235
+        },
+        {
+          "latency_s": 1.4013404832221568,
+          "ttft_s": 0.027670064009726048,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.670556703565936
+        },
+        {
+          "latency_s": 1.4066382360178977,
+          "ttft_s": 0.027963556116446853,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.49854991940207
+        },
+        {
+          "latency_s": 1.4048881421331316,
+          "ttft_s": 0.02827445208095014,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.55522826381373
+        },
+        {
+          "latency_s": 1.410438030026853,
+          "ttft_s": 0.027729224879294634,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.375974440210975
+        },
+        {
+          "latency_s": 1.4090353788342327,
+          "ttft_s": 0.029325410025194287,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.42114482104096
+        },
+        {
+          "latency_s": 1.4088565229903907,
+          "ttft_s": 0.02772548794746399,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.4269110840015
+        },
+        {
+          "latency_s": 1.407572576077655,
+          "ttft_s": 0.02808662806637585,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.46834819582984
+        },
+        {
+          "latency_s": 1.4462616541422904,
+          "ttft_s": 0.028564677108079195,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 44.25202024591835
+        },
+        {
+          "latency_s": 1.4132694909349084,
+          "ttft_s": 0.02914498094469309,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.285064462590654
+        },
+        {
+          "latency_s": 1.4107379149645567,
+          "ttft_s": 0.02873502904549241,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.36632872847111
+        },
+        {
+          "latency_s": 1.4095211739186198,
+          "ttft_s": 0.02900277287699282,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.40549030709
+        },
+        {
+          "latency_s": 1.407013843068853,
+          "ttft_s": 0.027881541987881064,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.486403929337975
+        },
+        {
+          "latency_s": 1.4167683380655944,
+          "ttft_s": 0.028721232898533344,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.17322859387396
+        },
+        {
+          "latency_s": 1.4115104989614338,
+          "ttft_s": 0.029013242106884718,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.34149767011308
+        },
+        {
+          "latency_s": 1.402333932928741,
+          "ttft_s": 0.02772189094685018,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.63820249741624
+        },
+        {
+          "latency_s": 1.401203233981505,
+          "ttft_s": 0.02842263109050691,
+          "completion_tokens": 64,
+          "prompt_tokens": 52,
+          "tokens_per_second": 45.67503017970108
+        }
+      ]
+    },
+    {
+      "label": "medium",
+      "prompt": "Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Write a numbered list of 100 useful facts about radio communication. Keep going until the list is complete.",
+      "summary": {
+        "requests": 20,
+        "latency_p50_s": 0.3056286129867658,
+        "latency_p95_s": 0.3149217887083069,
+        "ttft_p50_s": 0.0451390870148316,
+        "ttft_p95_s": 0.047158845537342134,
+        "tokens_per_second": 42.034894691666864,
+        "mean_prompt_tokens": 172
+      },
+      "samples": [
+        {
+          "latency_s": 0.3081871250178665,
+          "ttft_s": 0.04565485310740769,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.182164486093804
+        },
+        {
+          "latency_s": 0.31250346079468727,
+          "ttft_s": 0.04713280498981476,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 41.59953930411323
+        },
+        {
+          "latency_s": 0.30564832501113415,
+          "ttft_s": 0.04456754610873759,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.53254127771332
+        },
+        {
+          "latency_s": 0.36087001906707883,
+          "ttft_s": 0.04545934498310089,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 36.02405107968681
+        },
+        {
+          "latency_s": 0.3060870210174471,
+          "ttft_s": 0.043817172991111875,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.47158195988648
+        },
+        {
+          "latency_s": 0.3043961268849671,
+          "ttft_s": 0.045343396021053195,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.707507920798115
+        },
+        {
+          "latency_s": 0.3050455709453672,
+          "ttft_s": 0.04480594489723444,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.61658335084715
+        },
+        {
+          "latency_s": 0.30474375304766,
+          "ttft_s": 0.044365114998072386,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.65879077090346
+        },
+        {
+          "latency_s": 0.30449045496061444,
+          "ttft_s": 0.045050605898723006,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.69427756506042
+        },
+        {
+          "latency_s": 0.3043657608795911,
+          "ttft_s": 0.04524769703857601,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.71176876936193
+        },
+        {
+          "latency_s": 0.30995136592537165,
+          "ttft_s": 0.04447068297304213,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 41.942063914408
+        },
+        {
+          "latency_s": 0.31056199595332146,
+          "ttft_s": 0.047653615940362215,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 41.85959701892805
+        },
+        {
+          "latency_s": 0.30771731003187597,
+          "ttft_s": 0.044829078018665314,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.24656714519359
+        },
+        {
+          "latency_s": 0.3043513030279428,
+          "ttft_s": 0.04521342203952372,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.7137977418367
+        },
+        {
+          "latency_s": 0.30442646495066583,
+          "ttft_s": 0.044918125960975885,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.703251841480764
+        },
+        {
+          "latency_s": 0.30560890096239746,
+          "ttft_s": 0.04591626487672329,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.538028045196036
+        },
+        {
+          "latency_s": 0.30509664583951235,
+          "ttft_s": 0.04672590899281204,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.60944909515095
+        },
+        {
+          "latency_s": 0.30357158510014415,
+          "ttft_s": 0.045064751990139484,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.82350733093638
+        },
+        {
+          "latency_s": 0.31004398106597364,
+          "ttft_s": 0.04456687509082258,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 41.92953514306009
+        },
+        {
+          "latency_s": 0.3076700810343027,
+          "ttft_s": 0.04551696311682463,
+          "completion_tokens": 13,
+          "prompt_tokens": 172,
+          "tokens_per_second": 42.25305221845931
+        }
+      ]
+    },
+    {
+      "label": "long",
+      "prompt": "Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Context: Radio signals carry information over the air. Write a numbered list of 100 useful facts about radio communication. Keep going until the list is complete.",
+      "summary": {
+        "requests": 20,
+        "latency_p50_s": 0.43187741294968873,
+        "latency_p95_s": 0.4338247802807018,
+        "ttft_p50_s": 0.167364131542854,
+        "ttft_p95_s": 0.16957994737895205,
+        "tokens_per_second": 30.102504199900302,
+        "mean_prompt_tokens": 652
+      },
+      "samples": [
+        {
+          "latency_s": 0.42996986117213964,
+          "ttft_s": 0.16501544998027384,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.234677297056905
+        },
+        {
+          "latency_s": 0.4328475301153958,
+          "ttft_s": 0.1658753789961338,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.03367027769395
+        },
+        {
+          "latency_s": 0.4283659008797258,
+          "ttft_s": 0.16417000791989267,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.34788710609827
+        },
+        {
+          "latency_s": 0.4318529369775206,
+          "ttft_s": 0.16544769308529794,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.102840311762645
+        },
+        {
+          "latency_s": 0.42928143590688705,
+          "ttft_s": 0.16547668795101345,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.283163707129777
+        },
+        {
+          "latency_s": 0.42834950098767877,
+          "ttft_s": 0.16501468908973038,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.3490490126051
+        },
+        {
+          "latency_s": 0.431432164972648,
+          "ttft_s": 0.16545923589728773,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.13219934777968
+        },
+        {
+          "latency_s": 0.4323843370657414,
+          "ttft_s": 0.16747224517166615,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.065843939262372
+        },
+        {
+          "latency_s": 0.43244974012486637,
+          "ttft_s": 0.16704409895464778,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.061296825490878
+        },
+        {
+          "latency_s": 0.44065505801700056,
+          "ttft_s": 0.16796224704012275,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 29.50153359977649
+        },
+        {
+          "latency_s": 0.43232523603364825,
+          "ttft_s": 0.16892242501489818,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.0699540912023
+        },
+        {
+          "latency_s": 0.43278680508956313,
+          "ttft_s": 0.16875187400728464,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.037884351186985
+        },
+        {
+          "latency_s": 0.4327323429752141,
+          "ttft_s": 0.16869179205968976,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.041664809751946
+        },
+        {
+          "latency_s": 0.4300514948554337,
+          "ttft_s": 0.16735994396731257,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.228938058615714
+        },
+        {
+          "latency_s": 0.42998113320209086,
+          "ttft_s": 0.16736831911839545,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.233884689749882
+        },
+        {
+          "latency_s": 0.43158131488598883,
+          "ttft_s": 0.16671307501383126,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.121785980086326
+        },
+        {
+          "latency_s": 0.4319018889218569,
+          "ttft_s": 0.16804360994137824,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.09942844300008
+        },
+        {
+          "latency_s": 0.43182588601484895,
+          "ttft_s": 0.1679386931937188,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.104726050519762
+        },
+        {
+          "latency_s": 0.43346529197879136,
+          "ttft_s": 0.16977969906292856,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 29.9908671825934
+        },
+        {
+          "latency_s": 0.4329153171274811,
+          "ttft_s": 0.16956943413242698,
+          "completion_tokens": 13,
+          "prompt_tokens": 652,
+          "tokens_per_second": 30.02896752708769
+        }
+      ]
+    }
+  ],
+  "overall": {
+    "requests": 60,
+    "latency_p50_s": 0.43187741294968873,
+    "latency_p95_s": 1.4115984485601074,
+    "ttft_p50_s": 0.0451390870148316,
+    "ttft_p95_s": 0.1687604015576653,
+    "tokens_per_second": 41.87676995996486,
+    "mean_prompt_tokens": 292
+  }
+}
