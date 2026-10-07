@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
-"""Sequential SSE benchmark; same chat prompts and output limit on both backends."""
+"""Closed-loop concurrent SSE benchmark with identical workloads on both backends."""
 import argparse
+from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime, timezone
 import json
 import math
@@ -59,13 +60,15 @@ def request(base, backend, model, prompt, max_tokens):
             "prompt_tokens": usage["prompt_tokens"], "tokens_per_second": count / elapsed}
 
 
-def summary(rows):
+def summary(rows, wall_time_s):
     return {"requests": len(rows),
             "latency_p50_s": percentile([r["latency_s"] for r in rows], .5),
             "latency_p95_s": percentile([r["latency_s"] for r in rows], .95),
             "ttft_p50_s": percentile([r["ttft_s"] for r in rows], .5),
             "ttft_p95_s": percentile([r["ttft_s"] for r in rows], .95),
-            "tokens_per_second": sum(r["completion_tokens"] for r in rows) / sum(r["latency_s"] for r in rows),
+            "tokens_per_second": sum(r["completion_tokens"] for r in rows) / wall_time_s,
+            "wall_time_s": wall_time_s,
+            "total_output_tokens": sum(r["completion_tokens"] for r in rows),
             "mean_prompt_tokens": statistics.mean(r["prompt_tokens"] for r in rows)}
 
 
@@ -74,34 +77,63 @@ def main():
     parser.add_argument("--backend", choices=["custom", "vllm"], default="custom")
     parser.add_argument("--url", default="http://127.0.0.1:8000")
     parser.add_argument("--model", default="Qwen/Qwen2.5-1.5B-Instruct")
-    parser.add_argument("--requests", type=int, default=20, help="Measured requests PER prompt length")
+    parser.add_argument("--requests", type=int, default=20, help="Requests PER prompt length at EACH concurrency")
     parser.add_argument("--max-tokens", type=int, default=64)
+    parser.add_argument("--concurrency", type=int, nargs="+", choices=[1, 4, 8, 16], default=[1])
     parser.add_argument("--output", default="bench/results.json")
     args = parser.parse_args()
     if args.requests < 1:
         parser.error("--requests must be positive")
-    result = {"status": "completed", "backend": args.backend, "model": args.model,
-              "timestamp": datetime.now(timezone.utc).isoformat(), "max_tokens": args.max_tokens,
-              "temperature": 0, "concurrency": 1, "warmup_per_length": 1,
-              "method": "TTFT=first nonempty SSE text; throughput=output tokens / full HTTP latency; 20 requests per length by default",
-              "groups": []}
-    all_rows = []
+    workloads = []
     for label, repetitions in [("short", 0), ("medium", 12), ("long", 60)]:
         prompt = ("Context: Radio signals carry information over the air. " * repetitions
                   + "Write a numbered list of 100 useful facts about radio communication. Keep going until the list is complete.")
-        request(args.url, args.backend, args.model, prompt, args.max_tokens)
-        rows = []
-        for index in range(args.requests):
-            row = request(args.url, args.backend, args.model, prompt, args.max_tokens)
-            rows.append(row)
-            print(f"{label} {index+1}/{args.requests}: {row['tokens_per_second']:.2f} tok/s, {row['latency_s']:.3f}s", flush=True)
-        result["groups"].append({"label": label, "prompt": prompt, "summary": summary(rows), "samples": rows})
-        all_rows.extend(rows)
-    result["overall"] = summary(all_rows)
+        workloads.append((label, prompt))
+    result = {"status": "running", "backend": args.backend, "model": args.model,
+              "timestamp": datetime.now(timezone.utc).isoformat(), "max_tokens": args.max_tokens,
+              "temperature": 0, "concurrency_levels": args.concurrency,
+              "requests_per_length": args.requests,
+              "method": "Closed-loop clients; 3 mixed prompt lengths interleaved. Throughput=total output tokens / elapsed workload wall time. TTFT=first nonempty SSE text. Latency includes server queueing, excludes client executor wait. Warmups excluded.",
+              "runs": []}
     path = Path(args.output)
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(result, indent=2) + "\n")
-    print(json.dumps(result["overall"], indent=2))
+    try:
+        for concurrency in args.concurrency:
+            with ThreadPoolExecutor(max_workers=concurrency) as pool:
+                warm = [pool.submit(request, args.url, args.backend, args.model,
+                                    workloads[i % 3][1], args.max_tokens) for i in range(max(3, concurrency))]
+                for future in warm:
+                    future.result()
+                def measured(index, label, prompt, started):
+                    dispatched = time.perf_counter() - started
+                    row = request(args.url, args.backend, args.model, prompt, args.max_tokens)
+                    return {**row, "index": index, "prompt_group": label,
+                            "started_s": dispatched, "finished_s": time.perf_counter() - started}
+                started = time.perf_counter()
+                futures = [pool.submit(measured, i * 3 + j, label, prompt, started)
+                           for i in range(args.requests) for j, (label, prompt) in enumerate(workloads)]
+                rows = []
+                for future in as_completed(futures):
+                    row = future.result()
+                    rows.append(row)
+                    print(f"c={concurrency} {len(rows)}/{len(futures)}: {row['prompt_group']} {row['latency_s']:.3f}s", flush=True)
+                elapsed = time.perf_counter() - started
+            rows.sort(key=lambda row: row["index"])
+            groups = [{"label": label, "prompt": prompt,
+                       "summary": summary([r for r in rows if r["prompt_group"] == label], elapsed)}
+                      for label, prompt in workloads]
+            run = {"concurrency": concurrency, "warmup_requests": max(3, concurrency),
+                   "overall": summary(rows, elapsed), "groups": groups, "samples": rows}
+            result["runs"].append(run)
+            print(json.dumps({"concurrency": concurrency, **run["overall"]}, indent=2), flush=True)
+            path.write_text(json.dumps(result, indent=2) + "\n")
+        result["status"] = "completed"
+    except BaseException as exc:
+        result["status"] = "failed"
+        result["error"] = str(exc)
+        raise
+    finally:
+        path.write_text(json.dumps(result, indent=2) + "\n")
 
 
 if __name__ == "__main__":

@@ -1,0 +1,29 @@
+{
+  "timestamp": "2026-10-07T03:52:31.213251+00:00",
+  "os": "Ubuntu 26.04.1 LTS",
+  "python": "3.11.13",
+  "gpu": "NVIDIA GeForce RTX 2060, 6144 MiB, 595.91.07",
+  "model": {
+    "model_id": "Qwen/Qwen2.5-1.5B-Instruct",
+    "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+  },
+  "torch": "2.8.0+cu128",
+  "cuda_runtime": "12.8",
+  "vllm": "0.10.2",
+  "max_batch_size": 8,
+  "max_seq_len": 2048,
+  "vllm_max_num_seqs": 8,
+  "vllm_gpu_memory_utilization": 0.8,
+  "prefill_attention": "math_sdpa",
+  "decode_attention": "efficient_sdpa",
+  "fixed_decode_shapes": true,
+  "correctness_test": "passed",
+  "peak_test_memory": {
+    "requests": 8,
+    "prompt_tokens": 2046,
+    "max_tokens": 2,
+    "peak_allocated_bytes": 4184154624,
+    "peak_reserved_bytes": 4523556864
+  },
+  "project_bytes": 13423501312
+}

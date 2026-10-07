@@ -7,7 +7,7 @@ import signal
 import time
 
 parser=argparse.ArgumentParser()
-parser.add_argument('backend', choices=['custom','vllm'])
+parser.add_argument('backend', choices=['custom','batched','vllm'])
 args=parser.parse_args()
 root=Path(__file__).resolve().parents[1]
 path=root/'logs'/f'{args.backend}.pid'
@@ -19,7 +19,7 @@ if not proc.exists():
     path.unlink()
     raise SystemExit('Recorded server is already stopped.')
 command=(proc/'cmdline').read_bytes().replace(b'\0',b' ').decode()
-expected='.venv/bin/uvicorn' if args.backend=='custom' else '.venv-vllm/bin/vllm'
+expected='.venv/bin/uvicorn' if args.backend in ['custom','batched'] else '.venv-vllm/bin/vllm'
 if expected not in command or '.server.lock' not in command or os.getpgid(pid)!=pid or (proc/'cwd').resolve()!=root:
     raise SystemExit('PID no longer matches this project launcher; refusing to signal it.')
 os.killpg(pid, signal.SIGTERM)

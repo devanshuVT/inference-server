@@ -1,0 +1,1 @@
+{"status":"ok","failure":null,"running":0,"queued":0,"max_batch_size":8,"max_seq_len":2048,"kv_cache_bytes":469762048,"decode_attention":"efficient_sdpa","prefill_attention":"math_sdpa","max_active_observed":8,"decode_steps":3174,"prefills":277,"admitted_while_running":202,"completed":276,"cancelled":1,"model":"Qwen/Qwen2.5-1.5B-Instruct","device":"cuda:0","dtype":"float16"}
