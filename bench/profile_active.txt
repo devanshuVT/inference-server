@@ -1,0 +1,26 @@
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+                                                   Name    Self CPU %      Self CPU   CPU total %     CPU total  CPU time avg     Self CUDA   Self CUDA %    CUDA total  CUDA time avg    # of Calls
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+                                               aten::mm         5.97%      12.458ms         8.39%      17.512ms      19.372us      81.642ms        76.92%      81.642ms      90.312us           904
+void gemv2T_kernel_val<int, int, __half, __half, __h...         0.00%       0.000us         0.00%       0.000us       0.000us      44.986ms        42.38%      44.986ms      66.944us           672
+std::enable_if<!(false), void>::type internal::gemvx...         0.00%       0.000us         0.00%       0.000us       0.000us      22.660ms        21.35%      22.660ms      33.721us           672
+std::enable_if<true, void>::type internal::gemvx::ke...         0.00%       0.000us         0.00%       0.000us       0.000us      16.272ms        15.33%      16.272ms       2.034ms             8
+                                            aten::addmm         4.92%      10.268ms         6.76%      14.108ms      20.994us       6.468ms         6.09%       6.468ms       9.625us           672
+void gemv2T_kernel_val<int, int, __half, __half, __h...         0.00%       0.000us         0.00%       0.000us       0.000us       4.192ms         3.95%       4.192ms      18.713us           224
+                                              aten::mul         6.09%      12.714ms        10.25%      21.397ms      10.448us       3.514ms         3.31%       3.514ms       1.716us          2048
+                                            aten::copy_         3.54%       7.393ms         8.34%      17.421ms      10.915us       3.143ms         2.96%       3.143ms       1.970us          1596
+                     aten::_efficient_attention_forward         0.86%       1.804ms         2.28%       4.752ms      21.215us       1.926ms         1.81%       1.926ms       8.598us           224
+fmha_cutlassF_f16_aligned_32x128_rf_sm75(PyTorchMemE...         0.00%       0.000us         0.00%       0.000us       0.000us       1.926ms         1.81%       1.926ms       8.598us           224
+                                             aten::mean         1.88%       3.916ms         2.81%       5.873ms      12.880us       1.773ms         1.67%       1.773ms       3.888us           456
+void at::native::reduce_kernel<512, 1, at::native::R...         0.00%       0.000us         0.00%       0.000us       0.000us       1.773ms         1.67%       1.773ms       3.888us           456
+                                              aten::add         4.04%       8.437ms         6.84%      14.281ms      10.563us       1.736ms         1.64%       1.736ms       1.284us          1352
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.706ms         1.61%       1.706ms       1.904us           896
+                                 aten::_index_put_impl_         2.03%       4.231ms         4.09%       8.540ms      19.063us       1.324ms         1.25%       1.324ms       2.955us           448
+void at::native::index_elementwise_kernel<128, 4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.324ms         1.25%       1.324ms       2.955us           448
+void at::native::unrolled_elementwise_kernel<at::nat...         0.00%       0.000us         0.00%       0.000us       0.000us       1.238ms         1.17%       1.238ms       2.669us           464
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.191ms         1.12%       1.191ms       1.330us           896
+void at::native::elementwise_kernel<128, 4, at::nati...         0.00%       0.000us         0.00%       0.000us       0.000us       1.165ms         1.10%       1.165ms       2.601us           448
+void at::native::vectorized_elementwise_kernel<4, at...         0.00%       0.000us         0.00%       0.000us       0.000us       1.018ms         0.96%       1.018ms       1.498us           680
+-------------------------------------------------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------  ------------
+Self CPU time total: 208.803ms
+Self CUDA time total: 106.145ms

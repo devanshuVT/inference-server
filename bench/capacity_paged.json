@@ -1,0 +1,97 @@
+[
+  {
+    "requested_batch": 16,
+    "status": "passed",
+    "observed_max_active": 16,
+    "output_tokens": 1024,
+    "prompt_tokens": 52,
+    "elapsed_s": 1.9769287628587335,
+    "preemptions": 0,
+    "free_blocks_after": 1024,
+    "peak_blocks": 128,
+    "pytorch_peak_allocated_bytes": 3583960064,
+    "pytorch_peak_reserved_bytes": 3898605568,
+    "vram": {
+      "peak_device_used_bytes": 5010817024,
+      "samples": 100,
+      "sample_period_ms": 20,
+      "scope": "Whole GPU including desktop and CUDA context; sampled peak is a lower bound"
+    }
+  },
+  {
+    "requested_batch": 32,
+    "status": "passed",
+    "observed_max_active": 32,
+    "output_tokens": 2048,
+    "prompt_tokens": 52,
+    "elapsed_s": 2.8200028678402305,
+    "preemptions": 0,
+    "free_blocks_after": 1024,
+    "peak_blocks": 256,
+    "pytorch_peak_allocated_bytes": 3600696832,
+    "pytorch_peak_reserved_bytes": 3940548608,
+    "vram": {
+      "peak_device_used_bytes": 5052760064,
+      "samples": 141,
+      "sample_period_ms": 20,
+      "scope": "Whole GPU including desktop and CUDA context; sampled peak is a lower bound"
+    }
+  },
+  {
+    "requested_batch": 64,
+    "status": "passed",
+    "observed_max_active": 64,
+    "output_tokens": 4096,
+    "prompt_tokens": 52,
+    "elapsed_s": 4.205194788053632,
+    "preemptions": 0,
+    "free_blocks_after": 1024,
+    "peak_blocks": 512,
+    "pytorch_peak_allocated_bytes": 3634763776,
+    "pytorch_peak_reserved_bytes": 4007657472,
+    "vram": {
+      "peak_device_used_bytes": 5119868928,
+      "samples": 209,
+      "sample_period_ms": 20,
+      "scope": "Whole GPU including desktop and CUDA context; sampled peak is a lower bound"
+    }
+  },
+  {
+    "requested_batch": 128,
+    "status": "passed",
+    "observed_max_active": 128,
+    "output_tokens": 8192,
+    "prompt_tokens": 52,
+    "elapsed_s": 7.059189371066168,
+    "preemptions": 0,
+    "free_blocks_after": 1024,
+    "peak_blocks": 1024,
+    "pytorch_peak_allocated_bytes": 3704799232,
+    "pytorch_peak_reserved_bytes": 4351590400,
+    "vram": {
+      "peak_device_used_bytes": 5463605248,
+      "samples": 351,
+      "sample_period_ms": 20,
+      "scope": "Whole GPU including desktop and CUDA context; sampled peak is a lower bound"
+    }
+  },
+  {
+    "requested_batch": 256,
+    "status": "passed",
+    "observed_max_active": 170,
+    "output_tokens": 16384,
+    "prompt_tokens": 52,
+    "elapsed_s": 15.076232740888372,
+    "preemptions": 42,
+    "free_blocks_after": 1024,
+    "peak_blocks": 1024,
+    "pytorch_peak_allocated_bytes": 3749125632,
+    "pytorch_peak_reserved_bytes": 4456448000,
+    "vram": {
+      "peak_device_used_bytes": 5568659456,
+      "samples": 748,
+      "sample_period_ms": 20,
+      "scope": "Whole GPU including desktop and CUDA context; sampled peak is a lower bound"
+    }
+  }
+]

@@ -81,6 +81,7 @@ def main():
     parser.add_argument("--max-tokens", type=int, default=64)
     parser.add_argument("--concurrency", type=int, nargs="+", choices=[1, 4, 8, 16], default=[1])
     parser.add_argument("--output", default="bench/results.json")
+    parser.add_argument("--record-vram", action="store_true", help="Sample whole-GPU memory via NVML every 20 ms")
     args = parser.parse_args()
     if args.requests < 1:
         parser.error("--requests must be positive")
@@ -99,6 +100,10 @@ def main():
     path.parent.mkdir(parents=True, exist_ok=True)
     try:
         for concurrency in args.concurrency:
+            monitor = None
+            if args.record_vram:
+                from vram import VRAMMonitor
+                monitor = VRAMMonitor().start()
             with ThreadPoolExecutor(max_workers=concurrency) as pool:
                 warm = [pool.submit(request, args.url, args.backend, args.model,
                                     workloads[i % 3][1], args.max_tokens) for i in range(max(3, concurrency))]
@@ -118,12 +123,14 @@ def main():
                     rows.append(row)
                     print(f"c={concurrency} {len(rows)}/{len(futures)}: {row['prompt_group']} {row['latency_s']:.3f}s", flush=True)
                 elapsed = time.perf_counter() - started
+            vram = monitor.stop() if monitor else None
             rows.sort(key=lambda row: row["index"])
             groups = [{"label": label, "prompt": prompt,
                        "summary": summary([r for r in rows if r["prompt_group"] == label], elapsed)}
                       for label, prompt in workloads]
             run = {"concurrency": concurrency, "warmup_requests": max(3, concurrency),
                    "overall": summary(rows, elapsed), "groups": groups, "samples": rows}
+            if vram: run["vram"] = vram
             result["runs"].append(run)
             print(json.dumps({"concurrency": concurrency, **run["overall"]}, indent=2), flush=True)
             path.write_text(json.dumps(result, indent=2) + "\n")
