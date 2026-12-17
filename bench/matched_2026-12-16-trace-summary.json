@@ -1,0 +1,258 @@
+{
+  "description": "Short diagnostic PyTorch CPU/CUDA worker traces, separate from unprofiled benchmark runs. Spans cover different active mixes and profiler overhead; kernel totals are not directly comparable throughput rates.",
+  "custom": {
+    "kernel_count": 47920,
+    "gpu_span_ms": 1522.5388955078124,
+    "gpu_busy_union_ms": 1275.628595703125,
+    "gpu_idle_between_first_last_ms": 246.9102998046875,
+    "idle_gaps_over_100us": 148,
+    "largest_gap_ms": 4.0754970703125,
+    "top_kernels": [
+      {
+        "name": "void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params)",
+        "count": 4137,
+        "sum_ms": 246.94543799999946
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#10}::operator()() const::{lambda(c1",
+        "count": 2688,
+        "sum_ms": 223.9052430000018
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+        "count": 336,
+        "sum_ms": 210.08054999999987
+      },
+      {
+        "name": "fmha_cutlassF_f16_aligned_32x128_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 32, 128, 128, true, true>::Params)",
+        "count": 588,
+        "sum_ms": 127.16814700000006
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_f2f_tn",
+        "count": 168,
+        "sum_ms": 40.83208999999999
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x64_sliced1x2_ldg8_f2f_tn",
+        "count": 168,
+        "sum_ms": 40.53267600000002
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x64_ldg8_f2f_stages_32x1_tn",
+        "count": 252,
+        "sum_ms": 34.242063999999985
+      },
+      {
+        "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+        "count": 1185,
+        "sum_ms": 26.471986000000022
+      },
+      {
+        "name": "volta_sgemm_128x64_tn",
+        "count": 84,
+        "sum_ms": 24.435830999999983
+      },
+      {
+        "name": "volta_sgemm_128x64_nn",
+        "count": 84,
+        "sum_ms": 22.067348999999997
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl_nocast<at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float> > >(at::TensorIteratorBase&, at::na",
+        "count": 5070,
+        "sum_ms": 20.04795799999988
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::CUDAFunctor_add<float> >(at::TensorIteratorBase&, at::native::CUDAFunctor_add<float> const&)::{lambda(int)#1}>(int, at::native::g",
+        "count": 252,
+        "sum_ms": 18.218764999999987
+      },
+      {
+        "name": "std::enable_if<true, void>::type internal::gemvx::kernel<int, int, __half, __half, __half, float, true, true, true, false, 7, false, cublasGemvParamsEx<int, cublasGemvTensorStridedBatched<__half const>, cublasGemvTensorS",
+        "count": 9,
+        "sum_ms": 18.042446
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::float16_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda(float)#1}, std::array<char*, 2ul> >(int, at::native::float16_copy_kernel_cuda(at::TensorIteratorBas",
+        "count": 2274,
+        "sum_ms": 17.20425699999999
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f_tn",
+        "count": 84,
+        "sum_ms": 14.585667000000004
+      },
+      {
+        "name": "void at::native::vectorized_elementwise_kernel<4, at::native::BinaryFunctor<c10::Half, c10::Half, c10::Half, at::native::binary_internal::MulFunctor<float> >, std::array<char*, 3ul> >(int, at::native::BinaryFunctor<c10::",
+        "count": 840,
+        "sum_ms": 14.53916199999997
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4,",
+        "count": 2496,
+        "sum_ms": 14.103379000000073
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 2, at::native::gpu_kernel_impl_nocast<at::native::(anonymous namespace)::where_kernel_impl(at::TensorIterator&)::{lambda()#1}::operator()() const::{lambda()#11}::operator()() cons",
+        "count": 504,
+        "sum_ms": 14.037923999999974
+      },
+      {
+        "name": "void (anonymous namespace)::softmax_warp_forward<float, float, float, 10, false, false>(float*, float const*, int, int, int, bool const*, int, bool)",
+        "count": 84,
+        "sum_ms": 13.058722000000003
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>, unsigned int, float, 4, 4> >(at::native::ReduceOp<float, at::native::MeanOps<float, float, float, float>",
+        "count": 1710,
+        "sum_ms": 10.67128100000002
+      }
+    ],
+    "runtime_sync": {
+      "cudaMemcpyAsync": [
+        90,
+        65.51257000000003
+      ],
+      "cudaStreamSynchronize": [
+        90,
+        255.13580299999998
+      ],
+      "cudaDeviceSynchronize": [
+        1,
+        1.81758
+      ]
+    }
+  },
+  "vllm": {
+    "kernel_count": 14148,
+    "gpu_span_ms": 1367.250392578125,
+    "gpu_busy_union_ms": 1062.2320146484376,
+    "gpu_idle_between_first_last_ms": 305.0183779296875,
+    "idle_gaps_over_100us": 233,
+    "largest_gap_ms": 9.9971240234375,
+    "top_kernels": [
+      {
+        "name": "void cutlass::Kernel2<cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8>(cutlass_75_wmma_tensorop_f16_s161616gemm_f16_16x16_128x2_tn_align8::Params)",
+        "count": 4523,
+        "sum_ms": 449.94999999999993
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_f2f_tn",
+        "count": 280,
+        "sum_ms": 317.838217
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x128_ldg8_f2f_tn",
+        "count": 56,
+        "sum_ms": 112.214868
+      },
+      {
+        "name": "void vllm::act_and_mul_kernel<c10::Half, &(c10::Half vllm::silu_kernel<c10::Half>(c10::Half const&)), true>(c10::Half*, c10::Half const*, int)",
+        "count": 1232,
+        "sum_ms": 34.1759620000002
+      },
+      {
+        "name": "void vllm::paged_attention_v2_kernel<unsigned short, unsigned short, 128, 16, 128, (vllm::Fp8KVCacheDataType)0, false, 512>(float*, float*, unsigned short*, unsigned short const*, unsigned short const*, unsigned short co",
+        "count": 1036,
+        "sum_ms": 28.957515999999917
+      },
+      {
+        "name": "fmha_cutlassF_f16_aligned_32x128_rf_sm75(PyTorchMemEffAttention::AttentionKernel<cutlass::half_t, cutlass::arch::Sm75, true, 32, 128, 128, true, true>::Params)",
+        "count": 224,
+        "sum_ms": 21.364778000000005
+      },
+      {
+        "name": "std::enable_if<(((8)>(0)))&&vllm::_typeConvert<c10::Half>::exists, void>::type vllm::fused_add_rms_norm_kernel<c10::Half, 8>(c10::Half*, long, c10::Half*, c10::Half const*, float, int, int)",
+        "count": 2464,
+        "sum_ms": 16.187455000000007
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x128_ldg8_relu_f2f_tn",
+        "count": 56,
+        "sum_ms": 14.575989
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_128x256_ldg8_relu_f2f_stages_32x1_tn",
+        "count": 28,
+        "sum_ms": 13.500494999999999
+      },
+      {
+        "name": "void vllm::rotary_embedding_kernel<c10::Half, true>(long const*, c10::Half*, c10::Half*, c10::Half const*, int, long, long, long, int, int, int)",
+        "count": 1232,
+        "sum_ms": 8.061949999999978
+      },
+      {
+        "name": "turing_fp16_s1688gemm_fp16_256x64_sliced1x2_ldg8_relu_f2f_tn",
+        "count": 28,
+        "sum_ms": 5.443954999999998
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::LogSoftMaxForwardEpilogue>(float*, float const*, int)",
+        "count": 44,
+        "sum_ms": 5.419221
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::cunn_SoftMaxForward<4, float, float, float, at::native::(anonymous namespace)::SoftMaxForwardEpilogue>(float*, float const*, int)",
+        "count": 44,
+        "sum_ms": 5.334004000000002
+      },
+      {
+        "name": "void vllm::reshape_and_cache_kernel<unsigned short, unsigned short, (vllm::Fp8KVCacheDataType)0>(unsigned short const*, unsigned short const*, unsigned short*, unsigned short*, long const*, int, int, int, int, int, int, ",
+        "count": 1232,
+        "sum_ms": 4.652594999999955
+      },
+      {
+        "name": "void at::native::elementwise_kernel<128, 4, at::native::gpu_kernel_impl<at::native::BinaryFunctor<float, float, float, at::native::binary_internal::DivFunctor<float> > >(at::TensorIteratorBase&, at::native::BinaryFunctor",
+        "count": 44,
+        "sum_ms": 3.043437
+      },
+      {
+        "name": "void at::native::vectorized_gather_kernel<16, long>(char*, char*, long*, int, long, long, long, long, bool)",
+        "count": 47,
+        "sum_ms": 2.759213000000001
+      },
+      {
+        "name": "void at::native::(anonymous namespace)::CatArrayBatchedCopy_alignedK_contig<at::native::(anonymous namespace)::OpaqueType<2u>, unsigned int, 4, 128, 1, 8>(at::native::(anonymous namespace)::OpaqueType<2u>*, at::native::(",
+        "count": 112,
+        "sum_ms": 2.7247160000000004
+      },
+      {
+        "name": "void vllm::paged_attention_v2_reduce_kernel<unsigned short, 128, 128, 512>(unsigned short*, float const*, float const*, unsigned short const*, int const*, int)",
+        "count": 1036,
+        "sum_ms": 2.515775999999987
+      },
+      {
+        "name": "void at::native::unrolled_elementwise_kernel<at::native::direct_copy_kernel_cuda(at::TensorIteratorBase&)::{lambda()#3}::operator()() const::{lambda()#7}::operator()() const::{lambda(float)#1}, std::array<char*, 2ul>, 4,",
+        "count": 44,
+        "sum_ms": 2.190856
+      },
+      {
+        "name": "void at::native::reduce_kernel<512, 1, at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4> >(at::native::ReduceOp<float, at::native::ArgMaxOps<float>, unsigned int, long, 4, 4>)",
+        "count": 44,
+        "sum_ms": 2.1329049999999996
+      }
+    ],
+    "runtime_sync": {
+      "cudaMemcpyAsync": [
+        2024,
+        454.8587989999997
+      ],
+      "cudaStreamSynchronize": [
+        84,
+        0.690914
+      ],
+      "cudaDeviceSynchronize": [
+        1,
+        0.013075
+      ]
+    }
+  },
+  "custom_decode_reshape_clone_copy": {
+    "count": 1176,
+    "gpu_ms": 216.749957
+  },
+  "custom_decode_kv_index_gather_gpu_ms": 26.58277,
+  "custom_decode_efficient_attention_gpu_ms": 127.168147,
+  "trace_files_kept_on_lab": "profiling/20261216T184828Z/custom-trace.json and vllm-traces/*.pt.trace.json.gz"
+}

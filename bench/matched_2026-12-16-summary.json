@@ -1,0 +1,287 @@
+{
+  "custom-baseline": {
+    "16": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 197.25012126952487,
+      "tokens_s_range": [
+        196.5939494241951,
+        197.3854528660747
+      ],
+      "peak_device_GiB": 4.421630859375,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 1.5346776391379535,
+        "latency_p95_s": 5.134740640665404,
+        "ttft_p50_s": 0.24386603711172938,
+        "ttft_p95_s": 0.9338637525681405
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.03888384555466473,
+        "p95_s": 0.18026122287847102,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    }
+  },
+  "vllm-baseline-retry1": {
+    "16": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 406.31723371187456,
+      "tokens_s_range": [
+        405.2940213286532,
+        406.93946822023617
+      ],
+      "peak_device_GiB": 5.46533203125,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.6523629436269403,
+        "latency_p95_s": 2.4338144448818637,
+        "ttft_p50_s": 0.28321999264881015,
+        "ttft_p95_s": 0.48096715034917
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.014988316455855966,
+        "p95_s": 0.10876259342767298,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    }
+  },
+  "custom-efficient": {
+    "16": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 217.4975913511304,
+      "tokens_s_range": [
+        214.119810695127,
+        218.2172739898613
+      ],
+      "peak_device_GiB": 4.39892578125,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 1.3311600238084793,
+        "latency_p95_s": 4.608647930179723,
+        "ttft_p50_s": 0.2028278869111091,
+        "ttft_p95_s": 0.7890124379191545
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.03904015035368502,
+        "p95_s": 0.14583211790304632,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    }
+  },
+  "custom-return": {
+    "16": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 191.96258537917953,
+      "tokens_s_range": [
+        188.58102077569828,
+        195.83024978618613
+      ],
+      "peak_device_GiB": 4.41650390625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 1.5890658821444958,
+        "latency_p95_s": 5.296984659112058,
+        "ttft_p50_s": 0.2599260618444532,
+        "ttft_p95_s": 1.004477154649794
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.03977678366936743,
+        "p95_s": 0.18968018942978232,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    },
+    "1": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 42.8917434442202,
+      "tokens_s_range": [
+        42.87513563335211,
+        43.002086508963565
+      ],
+      "peak_device_GiB": 4.41650390625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.41456304187886417,
+        "latency_p95_s": 1.4016099197790026,
+        "ttft_p50_s": 0.044167990097776055,
+        "ttft_p95_s": 0.15892155286855997
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.02140316693112254,
+        "p95_s": 0.022410147334448995,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    },
+    "4": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 120.47278842460743,
+      "tokens_s_range": [
+        120.39108128408353,
+        120.71298455598757
+      ],
+      "peak_device_GiB": 4.41650390625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.4844123136717826,
+        "latency_p95_s": 2.089675282733515,
+        "ttft_p50_s": 0.1727718459442258,
+        "ttft_p95_s": 0.2273751575266942
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.021996812894940376,
+        "p95_s": 0.0635341819608584,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    },
+    "8": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 156.09081187053164,
+      "tokens_s_range": [
+        155.87068817469932,
+        156.41448700039172
+      ],
+      "peak_device_GiB": 4.41650390625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.7501571050379425,
+        "latency_p95_s": 3.149163542338647,
+        "ttft_p50_s": 0.21004574745893478,
+        "ttft_p95_s": 0.475946717057377
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.02870430052280426,
+        "p95_s": 0.18307701465673745,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    }
+  },
+  "vllm-return": {
+    "16": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 398.4829385933417,
+      "tokens_s_range": [
+        385.9297610224202,
+        400.3728590467232
+      ],
+      "peak_device_GiB": 5.52587890625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.6643820195458829,
+        "latency_p95_s": 2.4743515937123446,
+        "ttft_p50_s": 0.33332592085935175,
+        "ttft_p95_s": 0.5744372288230807
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.015123143792152405,
+        "p95_s": 0.12244210105855019,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    },
+    "1": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 69.19692503525535,
+      "tokens_s_range": [
+        69.08433895041395,
+        69.42059609978577
+      ],
+      "peak_device_GiB": 5.52587890625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.2689274405129254,
+        "latency_p95_s": 0.8393921460723505,
+        "ttft_p50_s": 0.04055575258098543,
+        "ttft_p95_s": 0.11024783398024737
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.012712361989542842,
+        "p95_s": 0.013652715948410332,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    },
+    "4": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 197.0501727480549,
+      "tokens_s_range": [
+        196.73098683550722,
+        198.08720028959056
+      ],
+      "peak_device_GiB": 5.52587890625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.29843895020894706,
+        "latency_p95_s": 1.2782073356211185,
+        "ttft_p50_s": 0.11536331451497972,
+        "ttft_p95_s": 0.13727391553111373
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.013359990902245045,
+        "p95_s": 0.014913897123187782,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    },
+    "8": {
+      "repeats": 3,
+      "requests": 180,
+      "failures": 0,
+      "tokens_s_median": 294.3995256518907,
+      "tokens_s_range": [
+        293.83870847401784,
+        294.61305981087315
+      ],
+      "peak_device_GiB": 5.52587890625,
+      "metrics_median_of_repeat_quantiles": {
+        "latency_p50_s": 0.40848311060108244,
+        "latency_p95_s": 1.6845190746476875,
+        "ttft_p50_s": 0.13673737132921815,
+        "ttft_p95_s": 0.2911763028241694
+      },
+      "single_token_chunk_intervals": {
+        "count": 5220,
+        "p50_s": 0.01415230636484921,
+        "p95_s": 0.016242634528316556,
+        "chunk_sizes": {
+          "1": 5400
+        }
+      }
+    }
+  }
+}
